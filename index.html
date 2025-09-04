@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Duck Clicker</title>
+  <link rel="stylesheet" href="duck.css">
+</head>
+<body>
+  <div id="game-area">
+    <div id="duck"></div>
+  </div>
+  <div id="score">0</div>
+
+  <script>
+    const duck = document.getElementById('duck');
+    const scoreDisplay = document.getElementById('score');
+    let score = 0;
+
+    duck.addEventListener('click', () => {
+      score++;
+      scoreDisplay.textContent = score;
+
+      // animação de pulo
+      duck.classList.add('jump');
+      setTimeout(() => {
+        duck.classList.remove('jump');
+      }, 300);
+    });
+  </script>
+</body>
+</html>
